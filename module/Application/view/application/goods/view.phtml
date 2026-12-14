@@ -217,7 +217,7 @@
                     <?php endif;?>
                     <?php foreach ($goods->getCategories() as $groupSite):?>
                         <tr>
-                            <td colspan="2"><?= $groupSite->getName() ?></td>
+                            <td colspan="2"><?= $groupSite->getFullName() ?></td>
                             <td width="10">
                                 <button class="btn btn-default btn-xs delete-from-category"
                                         value="<?= $groupSite->getId() ?>" title="Удалить из категории">
