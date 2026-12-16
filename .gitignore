@@ -47,3 +47,4 @@ phpunit.xml
 /public/users.htpasswd
 /data/users.htdigest
 /data/cars/
+/data/checks/
