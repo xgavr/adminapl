@@ -11,6 +11,8 @@ namespace Application\Service;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use PhpOffice\PhpWord\PhpWord;
+use PhpOffice\PhpWord\TemplateProcessor;
 
 use Stock\Entity\Vtp;
 use Company\Entity\Legal;
@@ -28,6 +30,7 @@ use Bank\Entity\QrCode;
 use Stock\Entity\Mutual;
 use Stock\Entity\Movement;
 use Application\Entity\Contact;
+
 
 
 /**
@@ -1524,6 +1527,127 @@ class PrintManager {
         }
                 
         $content = str_replace($tabTmpl, implode("",$tabData), $content);
+        $result = str_replace(array_keys($replace), array_values($replace), $content);
+        
+        switch ($writerType){
+            case 'Pdf':
+                $mpdf = new Mpdf([
+                    'margin_top' => 10,
+                    'margin_bottom' => 10,
+                    'margin_left' => 10,
+                    'margin_right' => 10,                    
+                ]);
+                $mpdf->WriteHTML($result);
+                $outFilename = $order->getPrintName($writerType);
+                $mpdf->Output($outFilename,'F');
+                break;
+            case 'Html':
+//                $outFilename = $order->getPrintName($writerType);
+//                file_put_contents($outFilename, $result);
+                return $result;
+                break;
+            default: 
+                $outFilename = null;
+        }         
+        
+        return $outFilename;
+    } 
+    
+    /**
+     * Договор купли-продажи
+     * @param Order $order
+     * @return string 
+     */
+    public function contract($order)
+    {
+        ini_set("pcre.backtrack_limit", "5000000");
+        setlocale(LC_ALL, 'ru_RU', 'ru_RU.UTF-8', 'ru', 'russian');
+//        echo strftime("%B %d, %Y", time()); exit;
+
+        $folder_name = Order::PRINT_FOLDER;
+        if (!is_dir($folder_name)){
+            mkdir($folder_name);
+        }        
+        
+        $filename = Order::TEMPLATE_CONTRACT;
+        
+
+        if ($order) {
+
+            $basename = '/Contract' . $order->getAplId() . '.docx';
+            $file = $folder_name . $basename;
+            
+            $legal = $order->getLegal();
+            $bank = $legal->getLastActiveBankAccount();
+            
+            $rubToStrFilter = new NumToStr();
+
+            $document = new TemplateProcessor($filename);
+            $document->setValue('DocNum', $order->getAplId()); //номер договора
+            $document->setValue('DocDate', date('d.m.Y', strtotime($order->getDocDate()))); //дата договора
+            $document->setValue('FirmName', $legal->getName() ?? 'ООО "Ромашка"');
+            $document->setValue('firmAddress', $legal->getAddress() ?? '');
+            $document->setValue('firmAddress1', $legal->getAddress() ?? '');
+            $document->setValue('inn', $legal->getInn() ?? '');
+            $document->setValue('kpp', $legal->getKpp() ?? '');
+            $document->setValue('ogrn', $legal->getOgrn() ?? '');
+            $document->setValue('firmAccount', $bank->getRs() ?? '');
+            $document->setValue('firmAccount1', $bank->getKs() ?? '');
+            $document->setValue('bank', $bank->getNameWithCity() ?? '');
+            $document->setValue('bik', $bank->getBik() ?? '');
+            $document->setValue('Total', $order->getTotal());
+            $document->setValue('Total00', number_format($order->getTotal(), 2, ',', ' '));
+            $document->setValue('TotalStr', $rubToStrFilter->filter($order->getTotal()));
+
+            $offer = $order->getBids();
+
+            $document->cloneRow('RowNN', count($offer));
+
+            $i = 1;
+            foreach ($offer as $row) {
+                    
+                $goodName = $row->getDisplayName();
+                $makername = $row->getGood()->getProducer()->getName();
+                    
+                $document->setValue("RowNN#$i", $i);
+                $document->setValue("Art#$i", $row->getGood()->getCode());
+                $document->setValue("Maker#$i", htmlentities($makername));
+                $document->setValue("ArtName#$i", htmlentities($goodName));
+                $document->setValue("Sort#$i", $row->getNum());
+                $document->setValue("Price00#$i", number_format($row->getPrice(), 2, ',', ' '));
+                $document->setValue("RowTotal00#$i", number_format($row->getTotal(), 2, ',', ' '));
+                $i++;
+            }
+
+            $document->saveAs($file); //имя заполненного шаблона
+
+//            if (ob_get_level()) {
+//                ob_end_clean();
+//            }
+//
+//            // Zend_Debug::dump($file); exit;
+//            if (file_exists($file)) {
+//                    $this->getResponse()
+//                            ->setRawHeader("Content-Description: File Transfer")
+//                            ->setRawHeader("Content-Type: application/octet-stream;")
+//                            ->setRawHeader("Content-Disposition: attachment; filename=" . basename($file))
+//                            ->setRawHeader("Content-Transfer-Encoding: binary")
+//                            ->setRawHeader("Expires: 0")
+//                            ->setRawHeader("Cache-Control: must-revalidate, post-check=0, pre-check=0")
+//                            ->setRawHeader("Cache-Control: private", false)
+//                            ->setRawHeader("Pragma: public")
+//                            ->setRawHeader("Content-Length: " . filesize($file))
+//                            ->sendResponse();
+//
+//                    readfile($file);
+//
+//                    unlink($file);
+//            }
+            
+           return $file; 
+        }        
+        
+        
         $result = str_replace(array_keys($replace), array_values($replace), $content);
         
         switch ($writerType){
