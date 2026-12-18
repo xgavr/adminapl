@@ -71,6 +71,7 @@ class Order {
     const TEMPLATE_OFFER       = './data/template/offer.xls';
     const TEMPLATE_REVISE       = './data/template/revise.xls';
     const TEMPLATE_CHECK       = './data/template/check.html';
+    const TEMPLATE_CONTRACT     = './data/template/contract.docx';
     
     const FASADE_EX_NEW            = 1; // не передано
     const FASADE_EX_IN_JOB         = 2; // передается
@@ -1160,7 +1161,7 @@ class Order {
     
     /*
      * Возвращает связанный legal.
-     * @return Legal
+     * @return \Company\Entity\Legal
      */    
     public function getLegal() 
     {
