@@ -485,8 +485,10 @@ class AplCashService {
                 }
             } catch (\Laminas\Http\Client\Adapter\Exception\RuntimeException $e){
                 $ok = true;
+                return $e->getMessage();
             } catch (\Laminas\Http\Client\Adapter\Exception\TimeoutException $e){
                 $ok = true;
+                return $e->getMessage();
             }    
             
             if ($ok){
