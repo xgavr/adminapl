@@ -456,18 +456,18 @@ class AplCashService {
         $result = true;
         if ($cashDoc){
 //            $url = $this->aplApi().'uncheck-payment-check?api='.$this->aplApiKey();
-            $url = $this->aplApi().'un-check?api='.$this->aplApiKey();
+            $url = $this->aplApi().'un-check?api='.$this->aplApiKey().'&paymentId='.$cashDoc->getAplId();
 
-            $post = [
-                'paymentId' => $cashDoc->getAplId(),
-            ];
+//            $post = [
+//                'paymentId' => $cashDoc->getAplId(),
+//            ];
             
-//            var_dump($url, $post); exit;
+          return $url; //exit;
             
             $client = new Client();
             $client->setUri($url);
-            $client->setMethod('POST');
-            $client->setParameterPost($post);
+            $client->setMethod('GET');
+//            $client->setParameterPost($post);
 
             $result = $ok = FALSE;
             try{
