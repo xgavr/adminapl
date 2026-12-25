@@ -221,6 +221,7 @@
             //if (row.cashDoc.checkStatus === <?= CashDoc::CHECK_FALL?> || row.cashDoc.checkStatus === <?= CashDoc::CHECK_ACTIVE?>){
                 status = <?= CashDoc::CHECK_ACTIVE?>;
                 $.get( "/apl/uncheck-cash-doc-check/"+row.cashDoc.id+'?status='+status, function(data){
+                    alert(data);
                     $table.bootstrapTable('refresh', {silent: true});
                 });        
             //}
