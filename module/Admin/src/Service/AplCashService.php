@@ -472,7 +472,9 @@ class AplCashService {
             $result = $ok = FALSE;
             try{
                 $response = $client->send();
-//                var_dump($response->getBody()); exit;
+                
+                return $response->getBody();
+              
                 if ($response->isOk()) {
                     $result = $ok = TRUE;
                     
