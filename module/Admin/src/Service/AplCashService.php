@@ -472,12 +472,11 @@ class AplCashService {
             try{
                 $response = $client->send();
               
+                $result = $response->getBody();
+                
                 if ($response->isOk()) {
                     
                     $this->entityManager->getConnection()->update('cash_doc', ['check_status' => CashDoc::CHECK_RETIRED], ['id' => $cashDoc->getId()]);
-                            
-                } else {
-                    $result = $response->getBody();
                 }   
             } catch (Throwable $e){
                 $result = $e->getMessage();
