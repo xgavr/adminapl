@@ -478,12 +478,8 @@ class AplCashService {
                             
                 } else {
                     $result = $response->getBody();
-                }
-            } catch (\Laminas\Http\Client\Adapter\Exception\RuntimeException $e){
-                $result = $e->getMessage();
-            } catch (\Laminas\Http\Client\Adapter\Exception\TimeoutException $e){
-                $result = $e->getMessage();    
-            } catch (\Throable $e){
+                }   
+            } catch (Throwable $e){
                 $result = $e->getMessage();
             }    
         }    
