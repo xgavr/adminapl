@@ -849,7 +849,8 @@ class AplController extends AbstractActionController
             return;                        
         } 
         
-        $result = $this->aplCashService->uncheckPaymentCheck($cashDoc);
+        $result = $cashDoc->getId();
+        //$result = $this->aplCashService->uncheckPaymentCheck($cashDoc);
         //usleep(100);
         
 //        $query = $this->entityManager->getRepository(\Cash\Entity\CashDoc::class)
