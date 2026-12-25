@@ -455,7 +455,8 @@ class AplCashService {
     {
         $result = true;
         if ($cashDoc){
-            $url = $this->aplApi().'uncheck-payment-check?api='.$this->aplApiKey();
+//            $url = $this->aplApi().'uncheck-payment-check?api='.$this->aplApiKey();
+            $url = $this->aplApi().'un-check?api='.$this->aplApiKey();
 
             $post = [
                 'paymentId' => $cashDoc->getAplId(),
