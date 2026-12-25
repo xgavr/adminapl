@@ -534,13 +534,15 @@
                     changeCheckStatus(row);
                 },
                 isShown: function(row) {
-                  return row.cashDoc.checkStatus === <?= CashDoc::CHECK_FALL?>  || row.cashDoc.checkStatus === <?= CashDoc::CHECK_ACTIVE?>;
+                    return true;
+//                  return row.cashDoc.checkStatus === <?= CashDoc::CHECK_FALL?>  || row.cashDoc.checkStatus === <?= CashDoc::CHECK_ACTIVE?>;
                 },
                 isEnabled: function(row) {
                     if (row.cashDoc){
-                        if (row.cashDoc.checkStatus === <?= CashDoc::CHECK_FALL?> || row.cashDoc.checkStatus === <?= CashDoc::CHECK_ACTIVE?>){
-                            return true;
-                        }
+                        return true;
+//                        if (row.cashDoc.checkStatus === <?= CashDoc::CHECK_FALL?> || row.cashDoc.checkStatus === <?= CashDoc::CHECK_ACTIVE?>){
+//                            return true;
+//                        }
                     }
                     return false;
                 }                
