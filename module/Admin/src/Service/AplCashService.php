@@ -462,7 +462,7 @@ class AplCashService {
 //                'paymentId' => $cashDoc->getAplId(),
 //            ];
             
-          return $url; //exit;
+//          return $url; //exit;
             
             $client = new Client();
             $client->setUri($url);
