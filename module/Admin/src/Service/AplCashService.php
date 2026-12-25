@@ -453,7 +453,7 @@ class AplCashService {
      */
     public function uncheckPaymentCheck($cashDoc)
     {
-        $result = true;
+        $result = 'Начало';
         if ($cashDoc){
 //            $url = $this->aplApi().'uncheck-payment-check?api='.$this->aplApiKey();
             $url = $this->aplApi().'un-check/id/'.$cashDoc->getAplId().'?api='.$this->aplApiKey();
@@ -469,32 +469,21 @@ class AplCashService {
             $client->setMethod('GET');
 //            $client->setParameterPost($post);
 
-            $result = $ok = FALSE;
             try{
                 $response = $client->send();
-                
-                return $response->getBody();
               
                 if ($response->isOk()) {
-                    $result = $ok = TRUE;
                     
                     $this->entityManager->getConnection()->update('cash_doc', ['check_status' => CashDoc::CHECK_RETIRED], ['id' => $cashDoc->getId()]);
                             
                 } else {
-                    return $response->getBody();
+                    $result = $response->getBody();
                 }
             } catch (\Laminas\Http\Client\Adapter\Exception\RuntimeException $e){
-                $ok = true;
-                return $e->getMessage();
+                $result = $e->getMessage();
             } catch (\Laminas\Http\Client\Adapter\Exception\TimeoutException $e){
-                $ok = true;
-                return $e->getMessage();
+                $result = $e->getMessage();
             }    
-            
-            if ($ok){
-            }
-
-            unset($post);
         }    
         return $result;        
     }
