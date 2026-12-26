@@ -2085,6 +2085,7 @@ class Order {
             'amount' => $this->getTotal(),
             'staff' => $this->getStaffOrderAplId(),
             'fasadeId' => $this->getFasadeId(),
+            'clientPricecol' => $this->getClient()->getPricecol(),
         ];
     }    
     
