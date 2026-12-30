@@ -96,13 +96,7 @@ $this->pageBreadcrumbs()->setItems([
         $ok = $('#ok'),
         curentRowIndex = -1;
 
-    let clickedCellText = '';
-    
-    $(document).on('contextmenu', '.tablerow td', function() {
-        console.lof($(this));
-        clickedCellText = $(this).text().trim();
-    });
-
+    let clickedCellValue = '';
     
     function setCurrentIndex(index){
         curentRowIndex = index;
@@ -147,6 +141,14 @@ $this->pageBreadcrumbs()->setItems([
     $(function () {
         $table.on('load-success.bs.table', function (e, res) {
             tableRowClick();  
+        });      
+        
+        // Встроенное событие Bootstrap Table при клике ПКМ по ячейке
+        $table.on('context-menu-cell.bs.table', function (e, field, value, row, $el) {
+            // value — это сырое значение из данных таблицы для этой ячейки.
+            // Если в ячейке сложный HTML или форматирование и нужен именно видимый текст, 
+            // используйте $el.text().trim()
+            clickedCellValue = (value !== null && value !== undefined) ? String(value) : $el.text().trim();
         });        
         
         $(".inputclear").click(function(){
@@ -570,8 +572,8 @@ $this->pageBreadcrumbs()->setItems([
                 name: 'Копировать',
                 iconClass: 'glyphicon glyphicon-copy',
                 onClick: function(row) {
-                    if (clickedCellText) {
-                        copyToClipboard(clickedCellText);
+                    if (clickedCellValue) {
+                        copyToClipboard(clickedCellValue);
                     }                    
                 },
                 isEnabled: function(row) {
