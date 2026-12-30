@@ -99,6 +99,7 @@ $this->pageBreadcrumbs()->setItems([
     let clickedCellText = '';
     
     $(document).on('contextmenu', '.tablerow td', function() {
+        console.lof($(this));
         clickedCellText = $(this).text().trim();
     });
 
