@@ -577,7 +577,7 @@ $this->pageBreadcrumbs()->setItems([
                     }                    
                 },
                 isEnabled: function(row) {
-                    return clickedCellText !== ''; // Кнопка активна, только если в ячейке есть текст
+                    return clickedCellValue !== ''; // Кнопка активна, только если в ячейке есть текст
                 }                
             }, 
             statusActiv: {
