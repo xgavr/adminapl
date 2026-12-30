@@ -138,6 +138,15 @@ $this->pageBreadcrumbs()->setItems([
         });        
     }    
     
+    
+    document.addEventListener('contextmenu', function(e) {
+    alert(1);;
+        const td = e.target.closest('.tablerow td');
+        if (td) {
+            clickedCellValue = td.textContent.trim();
+        }
+    }, true);    
+    
     $(function () {
         $table.on('load-success.bs.table', function (e, res) {
             tableRowClick();  
@@ -148,7 +157,7 @@ $this->pageBreadcrumbs()->setItems([
             // value — это сырое значение из данных таблицы для этой ячейки.
             // Если в ячейке сложный HTML или форматирование и нужен именно видимый текст, 
             // используйте $el.text().trim()
-            alert(1);;
+            
             clickedCellValue = (value !== null && value !== undefined) ? String(value) : $el.text().trim();
         });        
         
