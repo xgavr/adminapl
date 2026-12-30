@@ -652,5 +652,28 @@
             refreshTable();
         }
     });
+    
+    // Универсальная функция копирования (работает и на HTTPS, и на локальном HTTP)
+    function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).catch(function(err) {
+                console.error('Ошибка копирования: ', err);
+            });
+        } else {
+            // Запасной вариант для старых браузеров или сайтов без SSL (http://)
+            let textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Ошибка резервного копирования: ', err);
+            }
+            textArea.remove();
+        }
+    }    
                           
 </script>        
