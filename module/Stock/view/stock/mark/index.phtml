@@ -95,6 +95,13 @@ $this->pageBreadcrumbs()->setItems([
     var $table = $('#table'),
         $ok = $('#ok'),
         curentRowIndex = -1;
+
+    let clickedCellText = '';
+    
+    $(document).on('contextmenu', '.tablerow td', function() {
+        clickedCellText = $(this).text().trim();
+    });
+
     
     function setCurrentIndex(index){
         curentRowIndex = index;
@@ -545,7 +552,7 @@ $this->pageBreadcrumbs()->setItems([
             return $table.bootstrapTable('getData')[getCurrentIndex()];
         },
         actionsGroups: [
-           ['markStatus'], ['statusActiv', 'statusRetired']
+           ['markStatus'], ['statusActiv', 'statusRetired'], ['markCopy']
         ],      
         actions: {
             markStatus: {
@@ -556,6 +563,18 @@ $this->pageBreadcrumbs()->setItems([
                 },
                 isEnabled: function(row) {
                     return true;
+                }                
+            }, 
+            markCopy: {
+                name: 'Копировать',
+                iconClass: 'glyphicon glyphicon-copy',
+                onClick: function(row) {
+                    if (clickedCellText) {
+                        copyToClipboard(clickedCellText);
+                    }                    
+                },
+                isEnabled: function(row) {
+                    return clickedCellText !== ''; // Кнопка активна, только если в ячейке есть текст
                 }                
             }, 
             statusActiv: {
