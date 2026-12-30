@@ -138,9 +138,7 @@ $this->pageBreadcrumbs()->setItems([
         });        
     }    
     
-    
     document.addEventListener('contextmenu', function(e) {
-    alert(1);;
         const td = e.target.closest('.tablerow td');
         if (td) {
             clickedCellValue = td.textContent.trim();
@@ -150,16 +148,7 @@ $this->pageBreadcrumbs()->setItems([
     $(function () {
         $table.on('load-success.bs.table', function (e, res) {
             tableRowClick();  
-        });      
-        
-        // Встроенное событие Bootstrap Table при клике ПКМ по ячейке
-        $table.on('context-menu-cell.bs.table', function (e, field, value, row, $el) {
-            // value — это сырое значение из данных таблицы для этой ячейки.
-            // Если в ячейке сложный HTML или форматирование и нужен именно видимый текст, 
-            // используйте $el.text().trim()
-            
-            clickedCellValue = (value !== null && value !== undefined) ? String(value) : $el.text().trim();
-        });        
+        });            
         
         $(".inputclear").click(function(){
             $("#searchinput").val('');
